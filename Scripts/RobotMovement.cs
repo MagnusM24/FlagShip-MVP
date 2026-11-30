@@ -3,13 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-public partial class Robot : CharacterBody2D
+public partial class RobotMovement : CharacterBody2D
 {
 	[Export] private float moveSpeed = 100;
 	private Vector2 direction;
 	private List<Vector2> movePath;
 	private int movePathIndex; // The index of the point of the movePath it is on, or leaving
-    private Vector2 lastCell;
 
 
 	//States
@@ -19,7 +18,6 @@ public partial class Robot : CharacterBody2D
 		movePath = new List<Vector2>();
 		movePathIndex = 0;
 		GD.Print(MapManager.Instance.PositionToGridPosition(GlobalPosition));
-        lastCell = new Vector2(0, 0);
     }
 
     public override void _PhysicsProcess(double delta)

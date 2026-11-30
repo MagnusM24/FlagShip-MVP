@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://draxturfqrs0o" path="res://Scripts/MouseController.cs" id="3_fvhk2"]
 [ext_resource type="Texture2D" uid="uid://cofvbuqi78o6s" path="res://Sprites/Tilemap/UI tilemap.png" id="3_v4m56"]
 [ext_resource type="PackedScene" uid="uid://dpcfvctlpflh3" path="res://Scripts/grid_path_finder.tscn" id="3_w524p"]
-[ext_resource type="Script" uid="uid://hjb88p0mg1ur" path="res://Scripts/Robot.cs" id="4_klwhf"]
 [ext_resource type="Texture2D" uid="uid://24gewksmldp2" path="res://Sprites/Mouse highlight.png" id="4_m1b8f"]
 [ext_resource type="Script" uid="uid://c7ryr4pfr6nto" path="res://Scripts/Cursor.cs" id="6_w524p"]
+[ext_resource type="Script" uid="uid://cn1cued3xyv40" path="res://Scripts/RobotMovement.cs" id="8_ncrap"]
 [ext_resource type="Script" uid="uid://3v24d7xcqxol" path="res://Scripts/FPSLabel.cs" id="10_ncrap"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w1jks"]
@@ -76,8 +76,7 @@ sprite = NodePath(".")
 
 [node name="Robot" type="CharacterBody2D" parent="." unique_id=18909062]
 position = Vector2(66, 66)
-script = ExtResource("4_klwhf")
-moveSpeed = 400.0
+script = ExtResource("8_ncrap")
 
 [node name="Sprite2D" type="Sprite2D" parent="Robot" unique_id=218123613]
 scale = Vector2(0.34, 0.34)

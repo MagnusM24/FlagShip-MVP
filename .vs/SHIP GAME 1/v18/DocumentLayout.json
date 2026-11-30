@@ -11,12 +11,20 @@
       "RelativeMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|solutionrelative:scripts\\gridpathfinder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|c:\\creative\\projects\\creative\\projects 2026\\godot games\\flagship-mvp\\scripts\\mousecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|solutionrelative:scripts\\mousecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|c:\\creative\\projects\\creative\\projects 2026\\godot games\\flagship-mvp\\scripts\\mapmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|solutionrelative:scripts\\mapmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|c:\\creative\\projects\\creative\\projects 2026\\godot games\\flagship-mvp\\scripts\\mousecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{129EE690-8824-4D18-9986-E667EF89EBF8}|Ship game 1.csproj|solutionrelative:scripts\\mousecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\RobotState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scripts\\RobotState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\FPSLabel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scripts\\FPSLabel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,15 +39,61 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "MapManager.cs",
+              "DocumentMoniker": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MapManager.cs",
+              "RelativeDocumentMoniker": "Scripts\\MapManager.cs",
+              "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MapManager.cs",
+              "RelativeToolTip": "Scripts\\MapManager.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAzwC8AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-08T10:58:53.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "MouseController.cs",
               "DocumentMoniker": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MouseController.cs",
               "RelativeDocumentMoniker": "Scripts\\MouseController.cs",
               "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MouseController.cs",
               "RelativeToolTip": "Scripts\\MouseController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABwAAABoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T14:30:37.943Z"
+              "WhenOpened": "2026-11-12T14:30:37.943Z",
+              "EditorCaption": ""
             },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RobotState.cs",
+              "DocumentMoniker": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\RobotState.cs",
+              "RelativeDocumentMoniker": "Scripts\\RobotState.cs",
+              "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\RobotState.cs",
+              "RelativeToolTip": "Scripts\\RobotState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T15:28:18.822Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FPSLabel.cs",
+              "DocumentMoniker": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\FPSLabel.cs",
+              "RelativeDocumentMoniker": "Scripts\\FPSLabel.cs",
+              "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\FPSLabel.cs",
+              "RelativeToolTip": "Scripts\\FPSLabel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T16:16:55.218Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -48,22 +102,10 @@
               "RelativeDocumentMoniker": "Scripts\\Robot.cs",
               "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\Robot.cs",
               "RelativeToolTip": "Scripts\\Robot.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAADwvz4AAABfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-20T17:44:30.06Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MapManager.cs",
-              "DocumentMoniker": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MapManager.cs",
-              "RelativeDocumentMoniker": "Scripts\\MapManager.cs",
-              "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\MapManager.cs",
-              "RelativeToolTip": "Scripts\\MapManager.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAgwCkAAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T10:58:53.849Z"
             },
             {
               "$type": "Document",
@@ -73,7 +115,7 @@
               "RelativeDocumentMoniker": "Scripts\\GridPathFinder.cs",
               "ToolTip": "C:\\creative\\projects\\creative\\projects 2026\\Godot Games\\FlagShip-MVP\\Scripts\\GridPathFinder.cs",
               "RelativeToolTip": "Scripts\\GridPathFinder.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAIBJwBIAAABEAAAAAAAAAA==",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAQwGAAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-20T21:01:45.654Z",
               "EditorCaption": ""
