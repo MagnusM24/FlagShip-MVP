@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices.JavaScript;
 using static Godot.TextServer;
 
@@ -25,7 +26,8 @@ public partial class MouseController : Node2D
         }
         else
         {
-            gridPathFinder.ShowPathFind(gridPathFinder.GetPath(robot.GlobalPosition, GetGlobalMousePosition())); //Otherwise get path from mouse
+            List<Vector2> path = gridPathFinder.GetPath(robot.GlobalPosition, GetGlobalMousePosition());
+            gridPathFinder.ShowPathFind(path); //Otherwise get path from mouse
         }        
     }
 }

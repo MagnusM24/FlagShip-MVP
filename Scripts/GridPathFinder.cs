@@ -96,7 +96,7 @@ public partial class GridPathFinder : Node
 
 			showPath.Clear();
 
-            foreach (Vector2 cell in showPath) //Add tiles to showpath
+            foreach (Vector2 cell in newPath) //Add tiles to showpath
             {
                 selectionTileMap.SetCell(selectionTileMap.LocalToMap(cell), 0, new Vector2I(0, 1));
 				showPath.Add(cell);
