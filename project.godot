@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Ship game 1"
+config/name="FlagShip-MVP"
 run/main_scene="uid://b8n06e0mlgixr"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"

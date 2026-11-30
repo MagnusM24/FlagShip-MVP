@@ -9,6 +9,7 @@ public partial class Robot : CharacterBody2D
 	private Vector2 direction;
 	private List<Vector2> movePath;
 	private int movePathIndex; // The index of the point of the movePath it is on, or leaving
+	private GridPathFinder gridPathFinder;
 
 
 	//States
@@ -17,65 +18,82 @@ public partial class Robot : CharacterBody2D
 	{
 		movePath = new List<Vector2>();
 		movePathIndex = 0;
-		GD.Print(MapManager.Instance.PositionToGridPosition(Position));
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+		GD.Print(MapManager.Instance.PositionToGridPosition(GlobalPosition));
 	}
 
 	public void MoveTo(Vector2 destination)
 	{
-        Vector2I pos = MapManager.Instance.SnapToGrid(Position);
-		Vector2I des = MapManager.Instance.SnapToGrid(destination);
-
 		movePathIndex = 0;
 		movePath.Clear();
 
-		movePath = MapManager.Instance.GridPathFinder(pos, des);
+        foreach (Vector2 coord in MapManager.Instance.GetPath(GlobalPosition, destination)) //Getting the list from gridpathfinder so it is not passed by value
+        {
+            movePath.Add(coord);
+        }
 
 		if (movePath.Count > 1) //If the robot isn't just staying in the same place
 		{
             isMoving = true;
+
+            GD.Print("\nTarget: " + MapManager.Instance.PositionToGridPosition(movePath[movePath.Count - 1]) + "\nMove path: ");
         }		
 
-		GD.Print("Move path: ");
 		foreach (Vector2 i in  movePath) {
-			GD.Print(i);
-        }
-		
+			GD.Print(MapManager.Instance.PositionToGridPosition(i));
+        }		
 	}
 
     public override void _PhysicsProcess(double delta)
     {
 		if (isMoving)
 		{
-			float distanceToNextPoint = Position.DistanceTo(movePath[movePathIndex + 1]);
-
-            if (distanceToNextPoint < 5) // When it gets  close enough to the next tile, teleport to it and increase movePathIndex
-            {
-                GD.Print("MovePathSize: " + movePath.Count + " Velocity: " + Velocity + " Position: " + Position + " Target: " + movePath[movePathIndex + 1] + " movePathIndex: " + movePathIndex);
-				Position = movePath[movePathIndex + 1];
-                movePathIndex++;
-            }
-
-            if (movePathIndex + 1 > movePath.Count - 1) // if it has got to the end of the path
-            {
-                movePathIndex = 0;
-                movePath.Clear();
-                isMoving = false;
-            }
-			else
-			{
-				
-                direction = movePath[movePathIndex + 1] - Position;
-                //direction.X = Mathf.RoundToInt(direction.X);
-                //direction.Y = Mathf.RoundToInt(direction.Y);
-          
-                Velocity = direction.Normalized() * moveSpeed;
-            }
+            Move();
         }
 		
+    }
+
+	private void Move()
+	{
+        if (movePathIndex + 1 > movePath.Count - 1) // if it has got to the end of the path
+        {
+            movePathIndex = 0;
+            movePath.Clear();
+            isMoving = false;
+            GD.Print("This is called");
+        }
+        else
+        {
+
+            if (movePath[movePathIndex].X < movePath[movePathIndex + 1].X) //Figuring out direction to travel in
+            {
+                direction = new Vector2(1, 0);
+            }
+            else if (movePath[movePathIndex].X > movePath[movePathIndex + 1].X)
+            {
+                direction = new Vector2(-1, 0);
+            }
+            else if (movePath[movePathIndex].Y < movePath[movePathIndex + 1].Y)
+            {
+                direction = new Vector2(0, 1);
+            }
+            else if (movePath[movePathIndex].Y > movePath[movePathIndex + 1].Y)
+            {
+                direction = new Vector2(0, -1);
+            }
+
+            Velocity = direction.Normalized() * moveSpeed;
+
+            MoveAndSlide();
+
+            float distanceToNextPoint = GlobalPosition.DistanceTo(movePath[movePathIndex + 1]);
+
+            if (distanceToNextPoint < moveSpeed / 30) // When it gets  close enough to the next tile, teleport to it and increase movePathIndex
+            {
+                GD.Print("MovePathSize: " + movePath.Count + " Velocity: " + Velocity + " Position: "
+                    + MapManager.Instance.PositionToGridPosition(Position) + " Target: " + MapManager.Instance.PositionToGridPosition(movePath[movePathIndex + 1]) + " movePathIndex: " + movePathIndex);
+                GlobalPosition = movePath[movePathIndex + 1];
+                movePathIndex++;
+            }
+        }
     }
 }
