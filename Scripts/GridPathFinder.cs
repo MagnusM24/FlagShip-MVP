@@ -16,6 +16,7 @@ public partial class GridPathFinder : Node
 	private List<Vector2> showPath;
 	private List<Vector2> currentPath;
 	private Vector2[] currentPathFromAStar;
+	private Rect2 mapArea; //The _star Region converted to map coordinates
 	private void SetUp()
 	{
 		scale = MapManager.Instance.GetScale();
@@ -28,7 +29,8 @@ public partial class GridPathFinder : Node
 		_star2.Update();
 		showPath = new List<Vector2>();
 		currentPath = new List<Vector2>();
-	}
+        mapArea = new Rect2(_star2.Region.Position.X * scale, _star2.Region.Position.Y * scale, _star2.Region.Size * scale);
+    }
 
 	private void UpdateObstacles() //Updates the astar on obstacles on the map to avoid
 	{
@@ -55,29 +57,35 @@ public partial class GridPathFinder : Node
             isSetUp = true;
         }
 
-        UpdateObstacles(); //Update pathfinder for obstacles
 
         currentPathFromAStar = null; //Clear previous paths
-		currentPath.Clear();
+        currentPath.Clear();
 
-        currentPathFromAStar = _star2.GetPointPath(groundTileMap.LocalToMap(start), groundTileMap.LocalToMap(end));
+        if (!(mapArea.HasPoint(start) && mapArea.HasPoint(end))) //If the start is out of bounds
+        {
+			return currentPath;
+        }
 
-        if (!currentPathFromAStar.IsEmpty())
+        UpdateObstacles(); //Update pathfinder for obstacles
+
+		try //Try get a path
+		{
+			currentPathFromAStar = _star2.GetPointPath(groundTileMap.LocalToMap(start), groundTileMap.LocalToMap(end));
+		}
+		catch { }
+
+        if (!currentPathFromAStar.IsEmpty()) //if it found a path
         {
             foreach (Vector2 point in currentPathFromAStar) //Add point to path and set cell
             {
                 currentPath.Add(point);
             }
         }
-        else
-        {
-            GD.Print("Pathfinder cannot find path to destination");
-        }
 
 		return currentPath;
     }
 
-	public void ShowPath(Vector2 start, Vector2 end)
+	public void ShowPathFind(List<Vector2> newPath)
 	{
 		if (isSetUp)
 		{
@@ -86,11 +94,12 @@ public partial class GridPathFinder : Node
                 selectionTileMap.SetCell(selectionTileMap.LocalToMap(cell), 0, new Vector2I(1, 2));
             }
 
-            showPath = GetPath(start, end); //Get new showpath
+			showPath.Clear();
 
             foreach (Vector2 cell in showPath) //Add tiles to showpath
             {
                 selectionTileMap.SetCell(selectionTileMap.LocalToMap(cell), 0, new Vector2I(0, 1));
+				showPath.Add(cell);
             }
         }
     }

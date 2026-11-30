@@ -7,6 +7,7 @@ public partial class MouseController : Node2D
 {
     [Export] private Robot robot;
     [Export] private GridPathFinder gridPathFinder;
+    private RobotState robotState;
     public override void _Input(InputEvent @event)
     {
         if (Input.IsActionJustPressed("Left click"))
@@ -17,6 +18,14 @@ public partial class MouseController : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
-        gridPathFinder.ShowPath(robot.GlobalPosition, GetGlobalMousePosition());
+        robotState = robot.GetState();
+        if (robotState.isMoving)
+        {
+            gridPathFinder.ShowPathFind(robotState.movePath); //If robot is moving show its path
+        }
+        else
+        {
+            gridPathFinder.ShowPathFind(gridPathFinder.GetPath(robot.GlobalPosition, GetGlobalMousePosition())); //Otherwise get path from mouse
+        }        
     }
 }

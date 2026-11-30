@@ -9,7 +9,6 @@ public partial class Robot : CharacterBody2D
 	private Vector2 direction;
 	private List<Vector2> movePath;
 	private int movePathIndex; // The index of the point of the movePath it is on, or leaving
-	private GridPathFinder gridPathFinder;
 
 
 	//States
@@ -21,7 +20,16 @@ public partial class Robot : CharacterBody2D
 		GD.Print(MapManager.Instance.PositionToGridPosition(GlobalPosition));
 	}
 
-	public void MoveTo(Vector2 destination)
+    public override void _PhysicsProcess(double delta)
+    {
+        if (isMoving)
+        {
+            Move();
+        }
+
+    }
+
+    public void MoveTo(Vector2 destination)
 	{
 		movePathIndex = 0;
 		movePath.Clear();
@@ -31,26 +39,18 @@ public partial class Robot : CharacterBody2D
             movePath.Add(coord);
         }
 
-		if (movePath.Count > 1) //If the robot isn't just staying in the same place
-		{
+        if (movePath.Count > 1) //If the robot isn't just staying in the same place
+        {
             isMoving = true;
 
-            GD.Print("\nTarget: " + MapManager.Instance.PositionToGridPosition(movePath[movePath.Count - 1]) + "\nMove path: ");
-        }		
-
-		foreach (Vector2 i in  movePath) {
-			GD.Print(MapManager.Instance.PositionToGridPosition(i));
-        }		
+            GD.Print("\nTarget: " + MapManager.Instance.PositionToGridPosition(movePath[movePath.Count - 1]));
+        }
+        else
+        {
+            GD.Print("Could not find path for robot");
+        }
 	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-		if (isMoving)
-		{
-            Move();
-        }
-		
-    }
 
 	private void Move()
 	{
@@ -59,7 +59,6 @@ public partial class Robot : CharacterBody2D
             movePathIndex = 0;
             movePath.Clear();
             isMoving = false;
-            GD.Print("This is called");
         }
         else
         {
@@ -87,13 +86,24 @@ public partial class Robot : CharacterBody2D
 
             float distanceToNextPoint = GlobalPosition.DistanceTo(movePath[movePathIndex + 1]);
 
-            if (distanceToNextPoint < moveSpeed / 30) // When it gets  close enough to the next tile, teleport to it and increase movePathIndex
+            if (distanceToNextPoint < moveSpeed / 25) // When it gets  close enough to the next tile, teleport to it and increase movePathIndex
             {
-                GD.Print("MovePathSize: " + movePath.Count + " Velocity: " + Velocity + " Position: "
-                    + MapManager.Instance.PositionToGridPosition(Position) + " Target: " + MapManager.Instance.PositionToGridPosition(movePath[movePathIndex + 1]) + " movePathIndex: " + movePathIndex);
+                //GD.Print("MovePathSize: " + movePath.Count + " Velocity: " + Velocity + " Position: "
+                    // + MapManager.Instance.PositionToGridPosition(Position) + " Target: " + MapManager.Instance.PositionToGridPosition(movePath[movePathIndex + 1]) + " movePathIndex: " + movePathIndex);
                 GlobalPosition = movePath[movePathIndex + 1];
                 movePathIndex++;
             }
         }
+    }
+
+    public RobotState GetState()
+    {
+        RobotState robotState = new RobotState();
+        robotState.isMoving = isMoving;
+        robotState.position = GlobalPosition;
+        robotState.movePath = movePath;
+        robotState.movePathIndex = movePathIndex;
+
+        return robotState;
     }
 }
