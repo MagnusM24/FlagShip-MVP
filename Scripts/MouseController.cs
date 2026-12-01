@@ -6,9 +6,14 @@ using static Godot.TextServer;
 
 public partial class MouseController : Node2D
 {
-    [Export] private Robot robot;
+    [Export] private RobotMovement robot;
     [Export] private GridPathFinder gridPathFinder;
     private RobotState robotState;
+
+    public void _on_robot_input_event()
+    {
+        GD.Print("This works");
+    }
     public override void _Input(InputEvent @event)
     {
         if (Input.IsActionJustPressed("Left click"))

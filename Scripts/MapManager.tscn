@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b8n06e0mlgixr"]
 
 [ext_resource type="Texture2D" uid="uid://cgjql8aa12r8r" path="res://Sprites/arrow.jpg" id="1_oejrc"]
+[ext_resource type="Script" uid="uid://cca6aaj84yb8e" path="res://Scripts/GameManager.cs" id="1_vtcwc"]
 [ext_resource type="Texture2D" uid="uid://devcd8koumy71" path="res://Sprites/Tilemap/Tilemap2.png" id="2_klwhf"]
 [ext_resource type="Script" uid="uid://dbofmxu8rxas7" path="res://Scripts/MapManager.cs" id="2_nqn8m"]
 [ext_resource type="Script" uid="uid://draxturfqrs0o" path="res://Scripts/MouseController.cs" id="3_fvhk2"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://24gewksmldp2" path="res://Sprites/Mouse highlight.png" id="4_m1b8f"]
 [ext_resource type="Script" uid="uid://c7ryr4pfr6nto" path="res://Scripts/Cursor.cs" id="6_w524p"]
 [ext_resource type="Script" uid="uid://cn1cued3xyv40" path="res://Scripts/RobotMovement.cs" id="8_ncrap"]
+[ext_resource type="Script" uid="uid://dnhxark12ggtk" path="res://Scripts/RobotManager.cs" id="9_205sb"]
 [ext_resource type="Script" uid="uid://3v24d7xcqxol" path="res://Scripts/FPSLabel.cs" id="10_ncrap"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w1jks"]
@@ -41,7 +43,14 @@ texture_region_size = Vector2i(135, 135)
 tile_size = Vector2i(135, 135)
 sources/0 = SubResource("TileSetAtlasSource_ncrap")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8j02"]
+size = Vector2(302, 129)
+
+[sub_resource type="LabelSettings" id="LabelSettings_205sb"]
+font_size = 50
+
 [node name="Main" type="Node" unique_id=334505824]
+script = ExtResource("1_vtcwc")
 
 [node name="Map Manager" type="Node" parent="." unique_id=57402641 node_paths=PackedStringArray("_gridPathFinder")]
 script = ExtResource("2_nqn8m")
@@ -64,7 +73,7 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="Mouse_Controller" type="Node2D" parent="." unique_id=2029270291 node_paths=PackedStringArray("robot", "gridPathFinder")]
 script = ExtResource("3_fvhk2")
-robot = NodePath("../Robot")
+robot = NodePath("../Robot Manager/Robot")
 gridPathFinder = NodePath("../Map Manager/GridPathFinder2")
 
 [node name="Cursor" type="Sprite2D" parent="Mouse_Controller" unique_id=1476450838 node_paths=PackedStringArray("sprite")]
@@ -74,25 +83,48 @@ texture = ExtResource("4_m1b8f")
 script = ExtResource("6_w524p")
 sprite = NodePath(".")
 
-[node name="Robot" type="CharacterBody2D" parent="." unique_id=18909062]
-position = Vector2(66, 66)
-script = ExtResource("8_ncrap")
+[node name="Robot Manager" type="Node" parent="." unique_id=321288466]
+script = ExtResource("9_205sb")
 
-[node name="Sprite2D" type="Sprite2D" parent="Robot" unique_id=218123613]
+[node name="Robot" type="CharacterBody2D" parent="Robot Manager" unique_id=18909062]
+position = Vector2(66, 66)
+input_pickable = true
+script = ExtResource("8_ncrap")
+moveSpeed = 300.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Robot Manager/Robot" unique_id=218123613]
 scale = Vector2(0.34, 0.34)
 texture = ExtResource("1_oejrc")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Robot Manager/Robot" unique_id=223226327]
+position = Vector2(-88, -0.5)
+shape = SubResource("RectangleShape2D_u8j02")
+
 [node name="UI" type="Control" parent="." unique_id=339815752]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="FPS" type="Label" parent="UI" unique_id=475271628]
-layout_mode = 0
-offset_left = -1016.0
-offset_top = -555.0
-offset_right = -743.0
-offset_bottom = -400.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.5
+offset_right = 136.5
+offset_bottom = 155.0
+grow_horizontal = 2
 text = "Hello"
+label_settings = SubResource("LabelSettings_205sb")
+horizontal_alignment = 1
 script = ExtResource("10_ncrap")
+
+[node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=1706908942]
+layout_mode = 1
+offset_right = 43.0
+offset_bottom = 37.0
+
+[connection signal="input_event" from="Robot Manager/Robot" to="." method="_on_robot_input_event"]

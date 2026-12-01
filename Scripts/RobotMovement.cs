@@ -9,15 +9,14 @@ public partial class RobotMovement : CharacterBody2D
 	private Vector2 direction;
 	private List<Vector2> movePath;
 	private int movePathIndex; // The index of the point of the movePath it is on, or leaving
-
-
-	//States
 	private bool isMoving = false;
+
+
 	public override void _Ready()
 	{
 		movePath = new List<Vector2>();
 		movePathIndex = 0;
-		GD.Print(MapManager.Instance.PositionToGridPosition(GlobalPosition));
+		GD.Print(MapManager.Instance.PositionToGridPosition(Position));
     }
 
     public override void _PhysicsProcess(double delta)
@@ -33,13 +32,13 @@ public partial class RobotMovement : CharacterBody2D
     {
         if (isMoving) //Cancel where we were and teleport to were we used to be
         { 
-            GlobalPosition = movePath[movePathIndex];
+            Position = movePath[movePathIndex];
         }
 
 		movePathIndex = 0;
 		movePath.Clear();
 
-        foreach (Vector2 coord in MapManager.Instance.GetPath(GlobalPosition, destination)) //Getting the list from gridpathfinder so it is not passed by value
+        foreach (Vector2 coord in MapManager.Instance.GetPath(Position, destination)) //Getting the list from gridpathfinder so it is not passed by value
         {
             movePath.Add(coord);
         }
@@ -87,13 +86,13 @@ public partial class RobotMovement : CharacterBody2D
 
             MoveAndSlide();
 
-            float distanceToNextPoint = GlobalPosition.DistanceTo(movePath[movePathIndex + 1]);
+            float distanceToNextPoint = Position.DistanceTo(movePath[movePathIndex + 1]);
 
             if (distanceToNextPoint < moveSpeed / 50) // When it gets  close enough to the next tile, teleport to it and increase movePathIndex
             {
                 //GD.Print("MovePathSize: " + movePath.Count + " Velocity: " + Velocity + " Position: "
                     // + MapManager.Instance.PositionToGridPosition(Position) + " Target: " + MapManager.Instance.PositionToGridPosition(movePath[movePathIndex + 1]) + " movePathIndex: " + movePathIndex);
-                GlobalPosition = movePath[movePathIndex + 1];
+                Position = movePath[movePathIndex + 1];
                 movePathIndex++;
             }
         }
@@ -103,7 +102,7 @@ public partial class RobotMovement : CharacterBody2D
     {
         RobotState robotState = new RobotState();
         robotState.isMoving = isMoving;
-        robotState.position = GlobalPosition;
+        robotState.position = Position;
         robotState.movePath = movePath;
         robotState.movePathIndex = movePathIndex;
 
