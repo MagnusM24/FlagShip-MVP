@@ -16,24 +16,27 @@ public partial class CameraController : Camera2D
 
     public override void _Input(InputEvent @event)
     {
-        //GD.Print("Something is happening inside cameracontroller");
+        direction = new Vector2(0, 0);
+
         if (Input.IsActionPressed("A"))
         {
-            direction = new Vector2(-1, 0);
-        }
-        else if (Input.IsActionPressed("S"))
-        {
-            direction = new Vector2(0, 1);
+            direction = new Vector2(-1, direction.Y);
         }
         else if (Input.IsActionPressed("D"))
         {
-            direction = new Vector2(1, 0);
+            direction = new Vector2(1, direction.Y);
+        }
+
+        if (Input.IsActionPressed("S"))
+        {
+            direction = new Vector2(direction.X, 1);
         }
         else if (Input.IsActionPressed("W"))
         {
-            direction = new Vector2(0, -1);
+            direction = new Vector2(direction.X, -1);
         }
-        else if (Input.IsActionPressed("Zoom in") && zoomLevel < 2)
+
+        if (Input.IsActionPressed("Zoom in") && zoomLevel < 2)
         {
             Zoom = Zoom * (float)1.2;
             zoomLevel = Zoom.X;
@@ -42,10 +45,6 @@ public partial class CameraController : Camera2D
         {
             Zoom = Zoom / (float)1.2;
             zoomLevel = Zoom.X;
-        }
-        else
-        {
-            direction = new Vector2(0, 0);
         }
     }
 }
