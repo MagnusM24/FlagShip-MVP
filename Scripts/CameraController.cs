@@ -6,11 +6,15 @@ public partial class CameraController : Camera2D
 {
     private Vector2 direction;
     [Export] private float movementSpeed;
-    private float zoomLevel;
+    private float zoomLevel = 1;
+
+    public override void _Ready()
+    {
+        Position = new Vector2(0, 0);
+    }
     public override void _Process(double delta)
     {
         Position = Position + (direction * movementSpeed) * movementSpeed * Mathf.Pow(2, -zoomLevel);
-        GD.Print(zoomLevel);
     }
 
 

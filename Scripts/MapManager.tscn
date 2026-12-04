@@ -69,16 +69,45 @@ tile_set = SubResource("TileSet_e86st")
 groundTileMap = NodePath("../ShipGround")
 selectionTileMap = NodePath("../Selection")
 
-[node name="Camera Controller" type="Node2D" parent="." unique_id=948299801]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1469787117]
+position = Vector2(960, 540)
 script = ExtResource("6_mo0tl")
-movementSpeed = 7.0
+movementSpeed = 3.0
 
-[node name="Mouse_Controller" type="Node2D" parent="." unique_id=2029270291 node_paths=PackedStringArray("robot", "gridPathFinder")]
+[node name="UI" type="Control" parent="." unique_id=1965002778]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -573.0
+offset_top = 690.0
+offset_right = -320.0
+offset_bottom = 883.0
+mouse_filter = 1
+
+[node name="Context Menu" type="VBoxContainer" parent="UI" unique_id=1997806920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Move To button" type="Button" parent="UI/Context Menu" unique_id=1116872576]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Move here"
+
+[node name="Cancel button" type="Button" parent="UI/Context Menu" unique_id=369628476]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Cancel"
+
+[node name="Mouse_Controller" type="Node2D" parent="." unique_id=2029270291 node_paths=PackedStringArray("robot", "gridPathFinder", "contextMenu")]
 script = ExtResource("3_fvhk2")
 robot = NodePath("../Robot Manager/Robot")
 gridPathFinder = NodePath("../Map Manager/GridPathFinder2")
+contextMenu = NodePath("../UI/Context Menu")
 
 [node name="Cursor" type="Sprite2D" parent="Mouse_Controller" unique_id=1476450838 node_paths=PackedStringArray("sprite")]
 position = Vector2(68, 67)
@@ -113,6 +142,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="FPS" type="Label" parent="CanvasLayer/UI" unique_id=475271628]
 layout_mode = 1
@@ -128,13 +158,6 @@ label_settings = SubResource("LabelSettings_205sb")
 horizontal_alignment = 1
 script = ExtResource("10_ncrap")
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/UI" unique_id=1706908942]
-layout_mode = 1
-offset_right = 203.0
-offset_bottom = 105.0
-
-[node name="Label" type="Label" parent="CanvasLayer/UI/CenterContainer" unique_id=910430141]
-layout_mode = 2
-text = "This is a label"
-
+[connection signal="pressed" from="UI/Context Menu/Move To button" to="Mouse_Controller" method="_on_move_to_button_pressed"]
+[connection signal="pressed" from="UI/Context Menu/Cancel button" to="Mouse_Controller" method="_on_cancel_button_pressed"]
 [connection signal="input_event" from="Robot Manager/Robot" to="." method="_on_robot_input_event"]
