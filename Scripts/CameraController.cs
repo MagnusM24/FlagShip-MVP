@@ -6,9 +6,11 @@ public partial class CameraController : Camera2D
 {
     private Vector2 direction;
     [Export] private float movementSpeed;
+    private float zoomLevel;
     public override void _Process(double delta)
     {
-        Position = Position + (direction * movementSpeed) * movementSpeed;
+        Position = Position + (direction * movementSpeed) * movementSpeed * Mathf.Pow(2, -zoomLevel);
+        GD.Print(zoomLevel);
     }
 
 
@@ -30,6 +32,16 @@ public partial class CameraController : Camera2D
         else if (Input.IsActionPressed("W"))
         {
             direction = new Vector2(0, -1);
+        }
+        else if (Input.IsActionPressed("Zoom in") && zoomLevel < 2)
+        {
+            Zoom = Zoom * (float)1.2;
+            zoomLevel = Zoom.X;
+        }
+        else if (Input.IsActionPressed("Zoom out") && zoomLevel > 0.3)
+        {
+            Zoom = Zoom / (float)1.2;
+            zoomLevel = Zoom.X;
         }
         else
         {
